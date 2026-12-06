@@ -47,8 +47,8 @@ class _HomepageState extends State<MainHome> {
                 leading: CircleAvatar(
                   backgroundImage: AssetImage(Constimage.avaterImage),
                 ),
-                title: Text(widget.name ?? "Abdelrahman"),
-                subtitle: Text(widget.email ?? "abdelrahman@example.com"),
+                title: Text(widget.name ?? "Adel"),
+                subtitle: Text(widget.email ?? "Adel@example.com"),
               ),
 
               ListTile(

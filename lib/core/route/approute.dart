@@ -11,7 +11,7 @@ import '../../feature/productdetails/views/product_details.dart';
 import 'const_route.dart';
 
 GoRouter goRouter = GoRouter(
-  initialLocation: RoutePath.mainHomePath,
+  initialLocation: RoutePath.onbordingPath,
 
   routes: [
     GoRoute(
@@ -41,7 +41,7 @@ GoRouter goRouter = GoRouter(
       builder: (context, state) {
         final userData =
             state.extra as List<String>? ??
-            ["Abdelrahman", "abdelrahman@example.com"];
+            ["Adellamey", "Adellamey@example.com"];
 
         return MainHome(name: userData[0], email: userData[1]);
       },

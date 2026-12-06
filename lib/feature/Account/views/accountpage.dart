@@ -31,9 +31,9 @@ class Accountpage extends StatelessWidget {
               SizedBox(height: 40),
               Center(child: AddPhote()),
               SizedBox(height: 16),
-              Text("Abdelrahman Sabry", style: AppStyle.mediumStyle),
+              Text("Adel Lamey", style: AppStyle.mediumStyle),
               SizedBox(height: 4),
-              Text("abdelrahman.sabry@example.com", style: AppStyle.subtitle),
+              Text("adel.lamey@example.com", style: AppStyle.subtitle),
               SizedBox(height: 20),
               SizedBox(height: 16),
               Listtile(
