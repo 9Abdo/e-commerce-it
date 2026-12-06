@@ -11,7 +11,6 @@ class ProductServices {
     try {
       Response response = await dio.get("https://dummyjson.com/products");
       List data = response.data['products'];
-
       List<Productmodel> clothesList = data
           .map((item) => Productmodel.fromjson(item))
           .toList();

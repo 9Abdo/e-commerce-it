@@ -1,3 +1,4 @@
+import 'package:ecommerceit/core/utils/snackbar.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -21,6 +22,7 @@ class _RegisterpageState extends State<Registerpage> {
   GlobalKey<FormState> formState = GlobalKey();
   bool obscuretext1 = true;
   bool obscuretext2 = true;
+  bool isLoading = false;
   TextEditingController fullNameControlle = TextEditingController();
   TextEditingController emailControlle = TextEditingController();
   TextEditingController passwordControlle = TextEditingController();
@@ -125,7 +127,20 @@ class _RegisterpageState extends State<Registerpage> {
                   SizedBox(height: 70),
                   Custombutton(
                     buttonName: "Register",
-                    onPressed: () {
+                    isLoading: isLoading,
+                    onPressed: ()async {
+                      setState(() {
+                        isLoading = true;
+                      });
+                    await Future.delayed(Duration(seconds: 2));
+                      setState(() {
+                        isLoading = false;
+                      });
+                      showSnackBar(
+                        context,
+                        snack: "Register Successful",
+                        color: Colors.green,
+                      );
                       context.pushReplacementNamed(
                         RouteName.mainHomeName,
                         extra: [fullNameControlle.text, emailControlle.text],

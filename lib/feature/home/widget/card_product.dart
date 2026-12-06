@@ -25,8 +25,9 @@ class _CardProductState extends State<CardProduct> {
           extra: widget.productmodel,
         );
       },
-      child: Container(
-        color: Colors.white,
+      child: AnimatedContainer(
+        duration: Duration(milliseconds: 300),
+        color: isFavorite ? Colors.red.shade50 : Colors.white,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -70,9 +71,17 @@ class _CardProductState extends State<CardProduct> {
                       isFavorite = !isFavorite;
                     });
                   },
-                  icon: Icon(
-                    isFavorite ? Icons.favorite : Icons.favorite_border,
-                    color: Colors.red,
+                  icon: AnimatedSwitcher(
+                    duration: Duration(milliseconds: 500),
+                    switchInCurve: Curves.elasticOut,
+                    transitionBuilder: (child, animation) {
+                      return ScaleTransition(scale: animation, child: child);
+                    },
+                    child: Icon(
+                      isFavorite ? Icons.favorite : Icons.favorite_border,
+                      key: ValueKey(isFavorite),
+                      color: Colors.red,
+                    ),
                   ),
                 ),
               ],

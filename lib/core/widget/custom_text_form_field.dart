@@ -13,7 +13,7 @@ class CustomTextFormField extends StatelessWidget {
     this.icon,
     this.obscuretext = false,
     this.validator,
-    required this.textEditingController, this.prefxicon, this.onChanged,
+    required this.textEditingController, this.prefxicon, 
   });
   final String hint;
   final IconButton? icon;
@@ -21,7 +21,7 @@ class CustomTextFormField extends StatelessWidget {
   final String? Function(String?)? validator;
   final TextEditingController textEditingController;
   final IconButton? prefxicon;
- final void Function(String)? onChanged;
+
 
   @override
   Widget build(BuildContext context) {
@@ -31,8 +31,7 @@ class CustomTextFormField extends StatelessWidget {
       validator: validator,
       obscureText: obscuretext,
       controller: textEditingController,
-      onChanged: onChanged,
-
+      
       cursorColor: AppColor.grayColor,
       decoration: InputDecoration(
         
